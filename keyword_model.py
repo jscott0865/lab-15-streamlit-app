@@ -1,4 +1,3 @@
-
 # keyword_model.py
 # Author: Jackson Scott
 
@@ -58,13 +57,10 @@ class KeywordModel:
                 }
 
         if "hello" in lower or "hi" in lower:
-            return {
-                "text": "Hello! How can I help with your bike repair today?"
-            }
+            return {"text": "Hello! How can I help with your bike repair today?"}
 
         return {
             "text": (
-                "I can look up a repair or check parts. "
-                "What would you like help with?"
+                "I can look up a repair or check parts. What would you like help with?"
             )
         }

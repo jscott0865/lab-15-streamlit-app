@@ -75,3 +75,23 @@ def test_reject_changes_nothing_and_cannot_be_approved_later(tmp_path):
     assert database.find_request(db_file, 1)["status"] == "rejected"
     assert database.approve_request(db_file, 1) is None
     assert database.waiting_requests(db_file) == []
+
+
+def test_repairs_by_status(tmp_path):
+    db_file = make_db(tmp_path)
+
+    report = database.repairs_by_status(db_file)
+
+    assert report == [
+        {"status": "in repair", "repairs": 2},
+        {"status": "ready", "repairs": 2},
+        {"status": "waiting for parts", "repairs": 1},
+    ]
+
+
+def test_set_part_stock(tmp_path):
+    db_file = make_db(tmp_path)
+
+    database.set_part_stock(db_file, "inner tube", 15)
+
+    assert database.find_part(db_file, "inner tube")["stock"] == 15
