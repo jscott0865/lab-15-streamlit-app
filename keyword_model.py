@@ -18,6 +18,14 @@ class KeywordModel:
         text = last["content"]
         lower = text.lower()
 
+        request_match = re.search(r"\brequest\s+(\d+)\b", text, re.IGNORECASE)
+
+        if request_match:
+            return {
+                "tool": "check_request",
+                "arguments": {"number": int(request_match.group(1))},
+            }
+
         ticket_match = re.search(r"\bR\d+\b", text, re.IGNORECASE)
         date_match = re.search(r"\b\d{4}-\d{2}-\d{2}\b", text)
 

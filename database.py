@@ -41,6 +41,17 @@ def create_tables(db_file):
     conn.close()
 
 
+def reset_database(db_file):
+    """Delete all three tables, then build them again from schema.sql."""
+    conn = sqlite3.connect(db_file)
+    conn.execute("DROP TABLE IF EXISTS change_requests")
+    conn.execute("DROP TABLE IF EXISTS parts")
+    conn.execute("DROP TABLE IF EXISTS repairs")
+    conn.commit()
+    conn.close()
+    create_tables(db_file)
+
+
 def find_repair(db_file, ticket_id):
     """Find one repair by ticket ID."""
     return query_one(db_file, "SELECT * FROM repairs WHERE ticket_id = ?", (ticket_id,))
